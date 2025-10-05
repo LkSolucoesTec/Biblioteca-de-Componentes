@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mantenha as 3 linhas do @tailwind no topo do arquivo */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ADICIONE O CÓDIGO ABAIXO */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap");
+
+/* O card para nossos editores */
+.editor-card {
+	position: relative;
+	overflow: hidden;
+	backdrop-filter: blur(12px);
+	background: rgba(0, 50, 100, 0.25); /* Fundo de vidro azulado */
+	border: 1px solid rgba(0, 191, 255, 0.25); /* Borda azul sutil */
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+	border-radius: 20px;
+	color: #f3e8ff;
+	display: flex;
+	flex-direction: column;
+	cursor: default;
+    transition: all 0.4s ease;
+}
+
+.editor-card:hover {
+	border: 1px solid rgba(0, 191, 255, 0.7); /* Borda neon azul no hover */
+	box-shadow: 0 0 10px rgba(0, 191, 255, 0.5), 0 0 30px rgba(0, 100, 255, 0.2);
+}
+
+/* Efeito de brilho ao passar o mouse */
+.editor-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -75%;
+	width: 50%;
+	height: 100%;
+	background: linear-gradient(
+		120deg,
+		rgba(255, 255, 255, 0.05) 0%,
+		rgba(255, 255, 255, 0.4) 50%,
+		rgba(255, 255, 255, 0.05) 100%
+	);
+	transform: skewX(-25deg);
+	transition: all 0.75s ease-in-out;
+	pointer-events: none;
+}
+
+.editor-card:hover::before {
+	left: 125%;
+}
+
+.sidebar-glass {
+  background: rgba(10, 25, 47, 0.65); /* Fundo de vidro azul bem escuro */
+  backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(0, 191, 255, 0.2);
+  box-shadow: inset 0 0 80px rgba(0, 191, 255, 0.1); /* Brilho interno neon sutil */
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #fff; /* Fundo branco para combinar com o iframe */
+}
+
+.loading-balls,
+.loading-shadows {
+  display: flex;
+  justify-content: center;
+}
+
+.ball,
+.shadow {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  margin: 0 1.5rem;
+}
+
+.ball {
+  position: relative;
+  background-color: #00BFFF; /* Cor azul para combinar com o tema */
+  box-shadow: 0 0 5px #00BFFF, 0 0 25px #00BFFF;
+  animation: load 0.8s ease-in-out infinite;
+}
+
+.shadow {
+  bottom: 1.2rem;
+  background-color: rgba(0, 0, 0, 0.1);
+  transform: perspective(1rem) rotateX(50deg) scale(1.2, 0.5);
+  animation: blur 0.8s ease-in-out infinite;
+}
+
+.ball:nth-of-type(2),
+.shadow:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+
+.ball:nth-of-type(3),
+.shadow:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes load {
+  0% {
+    bottom: 0;
+    transform: scale(1.2, 0.9);
+  }
+  50% {
+    bottom: 3rem;
+    transform: scale(0.9, 1.1);
+  }
+  100% {
+    bottom: 0;
+    transform: scale(1.2, 0.9);
+  }
+}
+
+@keyframes blur {
+  0% { filter: blur(0.8em); }
+  50% { filter: blur(1.2em); }
+  100% { filter: blur(0.8em); }
+}
+
+.btn-container {
+  position: relative;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 15px 15px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  padding: 10px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 500;
+  z-index: 1;
+  transition: 0.5s;
+  backdrop-filter: blur(15px);
+  border: none;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+}
+
+.btn-container:hover .btn-glass {
+  letter-spacing: 3px;
+}
+
+.btn-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.15), transparent);
+  transform: skewX(45deg) translate(0);
+  transition: 0.5s;
+}
+
+.btn-container:hover .btn-glass::before {
+  transform: skewX(45deg) translate(250px);
+}
+
+.btn-container::before,
+.btn-container::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 10px;
+  background: #f00; /* Cor Padrão */
+  border-radius: 10px;
+  transition: 0.5s;
+  transition-delay: 0s;
+}
+
+.btn-container::before {
+  bottom: -5px;
+}
+
+.btn-container::after {
+  top: -5px;
+}
+
+.btn-container:hover::before,
+.btn-container:hover::after {
+  height: 50%;
+  width: 80%;
+  border-radius: 30px;
+  transition-delay: 0.3s;
+}
+
+/* Cor Azul para o botão 'Salvar' */
+.btn-blue::before,
+.btn-blue::after {
+  background: #2db2ff;
+  box-shadow: 0 0 5px #2db2ff, 0 0 15px #2db2ff, 0 0 30px #2db2ff, 0 0 60px #2db2ff;
+}
+
+/* Cor Verde para o botão 'Novo Componente' */
+.btn-green::before,
+.btn-green::after {
+  background: #1eff45;
+  box-shadow: 0 0 5px #1eff45, 0 0 15px #1eff45, 0 0 30px #1eff45, 0 0 60px #1eff45;
+}
+
+/* -- AJUSTES DE TRANSPARÊNCIA E ESTILO -- */
+
+/* Deixa a sidebar um pouco mais transparente */
+.sidebar-glass {
+  background: rgba(10, 25, 47, 0.55); /* Era 0.65 */
+}
+
+/* Deixa os cards dos editores um pouco mais transparentes */
+.editor-card {
+	background: rgba(0, 50, 100, 0.2); /* Era 0.25 */
+}
+
+/* Adapta o loading para fundos transparentes */
+.loading-container {
+  background: transparent; /* Remove o fundo branco */
+}
+.shadow {
+  background-color: rgba(255, 255, 255, 0.15); /* Sombra clara para ser visível no fundo escuro */
+}
+

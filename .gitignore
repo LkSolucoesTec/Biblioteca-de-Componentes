@@ -1,0 +1,41 @@
+Logs
+logs
+.log
+npm-debug.log
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+Diretório de dependências
+node_modules
+jspm_packages
+
+Arquivos de build
+dist
+dist-ssr
+
+Arquivos de ambiente
+.env
+.env.local
+.env.*.local
+
+Outros
+.DS_Store
+
+
+---
+
+### **Passos Finais para Garantir que Tudo Funcione**
+
+Agora que (esperançosamente) consertamos todos os arquivos de configuração quebrados, vamos fazer um último "reset" para garantir que o Vite leia tudo corretamente.
+
+1.  **Salve os dois arquivos** que você acabou de editar.
+2.  **Pare o servidor** no terminal (pressione **Ctrl + C**).
+3.  **Execute a instalação novamente** para ter certeza de que tudo está sincronizado (isso é rápido):
+    ```bash
+    npm install
+    ```
+4.  **Inicie o servidor mais uma vez:**
+    ```bash
+    npm run dev
